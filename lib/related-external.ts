@@ -11,6 +11,15 @@ export type ExternalPost = {
 };
 
 const SJ = 'https://sanjae.jinanomu.com/posts/';
+// 법인 홈 안(/sanjae/posts/)으로 옮겨 온 산재 글 — content/sanjae 의 파일 이름과 같아야 한다(2026-12 시범 이전).
+const SJ_MOVED = new Set([
+  'school-cafeteria-cook-lung-cancer-cooking-fumes',
+  'school-cafeteria-cook-rotator-cuff-tear-sanjae',
+  'shipyard-welding-grinding-noise-hearing-loss-normal-exit-test',
+  'commute-accident-usual-route-detour-car-insurance',
+  'fatal-accident-first-steps-for-family',
+  'sanjae-temporary-disability-benefit-calculation',
+]);
 const BL = 'https://blog.jinanomu.com/';
 const SANJAE = ['산재보상'];
 const HR = ['인사·노무 자문'];
@@ -18,7 +27,7 @@ const HARASS = ['직장 내 괴롭힘'];
 const SAFETY = ['산업안전·중대재해'];
 
 const sj = (slug: string, title: string, date: string, cats = SANJAE): ExternalPost => ({
-  title, href: `${SJ}${slug}/`, site: '산재보상 전문센터', cats, date,
+  title, href: SJ_MOVED.has(slug) ? `/sanjae/posts/${slug}/` : `${SJ}${slug}/`, site: '산재보상 전문센터', cats, date,
 });
 const bl = (slug: string, title: string, date: string, cats: string[]): ExternalPost => ({
   title, href: `${BL}${slug}/`, site: '전지나 노무사 블로그', cats, date,

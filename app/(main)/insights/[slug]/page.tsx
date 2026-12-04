@@ -183,8 +183,8 @@ export default async function InsightPost({
               <h2>전지나 노무사의 다른 채널 글</h2>
               <div className="post-list">
                 {external.map((e) => (
-                  <a className="post-card" href={e.href} target="_blank" rel="noopener" key={e.href}>
-                    <span className="cat">{e.site} ↗</span>
+                  <a className="post-card" href={e.href} target={e.href.startsWith('/') ? undefined : '_blank'} rel="noopener" key={e.href}>
+                    <span className="cat">{e.site}{e.href.startsWith('/') ? '' : ' ↗'}</span>
                     <h3>{e.title}</h3>
                   </a>
                 ))}

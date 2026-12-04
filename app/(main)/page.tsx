@@ -237,16 +237,16 @@ export default function Home() {
           <h3 className="ext-head">전지나 노무사의 다른 채널 최근 글</h3>
           <div className="ins-grid">
             {latestExternal.map((e) => (
-              <a className="ins" href={e.href} target="_blank" rel="noopener" key={e.href}>
-                <span className="cat">{e.site} ↗</span>
+              <a className="ins" href={e.href} target={e.href.startsWith('/') ? undefined : '_blank'} rel="noopener" key={e.href}>
+                <span className="cat">{e.site}{e.href.startsWith('/') ? '' : ' ↗'}</span>
                 <h3>{e.title}</h3>
                 <span className="date">{fmtDate(e.date)} · 전지나 노무사</span>
               </a>
             ))}
           </div>
           <p style={{ textAlign: 'center', marginTop: 28, display: 'flex', gap: 24, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <a href="https://sanjae.jinanomu.com/" target="_blank" rel="noopener" className="more-link">
-              산재보상 전문센터 사이트 →
+            <a href="/sanjae/" className="more-link">
+              산재보상 전문센터 →
             </a>
             <a href="https://blog.jinanomu.com/" target="_blank" rel="noopener" className="more-link">
               전지나 노무사 블로그 →

@@ -534,7 +534,7 @@ export const services: Service[] = [
       { title: '결정·사후', desc: '결과 분석, 추가 급여·불복 진행' },
     ],
     related: [
-      { title: '산재보상 전문센터 사이트 — 질병별 인정 기준·절차·사례 모음', href: 'https://sanjae.jinanomu.com/', ext: true },
+      { title: '산재보상 전문센터 — 질병별 인정 기준·절차·사례 모음', href: '/sanjae/' },
       { title: '산재 신청 가이드 — 사고·질병·출퇴근 재해의 준비 자료와 절차', href: 'https://sanjae.jinanomu.com/guide/', ext: true },
       { title: '유족 안내 — 사망 산재의 유족급여·장례비 청구', href: 'https://sanjae.jinanomu.com/family/', ext: true },
       { title: '산재 사망 유족급여·장례비 청구 방법｜신청 절차와 청구기한', href: 'https://blog.jinanomu.com/sanjae-death-survivor-benefit/', ext: true },
