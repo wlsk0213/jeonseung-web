@@ -14,6 +14,8 @@ const TAGLINE_PROOF = '산업안전·산재보상·직장 내 괴롭힘 전문 �
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  // 모든 페이지에 자기 주소를 대표 주소로 표시한다('./' = 그 페이지 주소). 따로 정한 페이지는 그 값이 우선한다.
+  alternates: { canonical: './' },
   title: {
     default: '노무법인 전승 · 전지나 노무사 | 산업안전·산재보상·직장 내 괴롭힘 전문 노무법인',
     template: '%s | 노무법인 전승',
