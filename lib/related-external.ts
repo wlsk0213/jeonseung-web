@@ -1,6 +1,8 @@
 // 인사이트 글 아래 「전지나 노무사의 다른 채널 글」 — 산재보상 전문센터 사이트·개인 블로그로 가는 링크.
-// 새 산재 사이트 글·블로그 글을 발행하면 여기에 한 줄 추가한다(cats는 인사이트 category label과 정확히 일치).
+// 새 글은 빌드 때 scripts/sync-external.mjs가 두 사이트에서 자동으로 가져온다(lib/external-auto.json, 매일 두 번 자동 빌드).
+// 아래 손으로 적은 목록은 분류를 직접 정한 글이고, 같은 글이면 이 목록이 우선한다(cats는 인사이트 category label과 정확히 일치).
 import type { Insight } from './insights';
+import auto from './external-auto.json';
 
 export type ExternalPost = {
   title: string;
@@ -33,7 +35,7 @@ const bl = (slug: string, title: string, date: string, cats: string[]): External
   title, href: `${BL}${slug}/`, site: '전지나 노무사 블로그', cats, date,
 });
 
-export const EXTERNAL_POSTS: ExternalPost[] = [
+const MANUAL_POSTS: ExternalPost[] = [
   // 산재보상 전문센터 사이트
   sj('care-worker-lower-back-injury-accident-or-disease', '요양보호사가 어르신을 옮기다 허리를 다쳤다면 산재가 되나요?｜척추압박골절과 허리디스크, 사고와 질병으로 나뉘는 기준', '2026-11-18'),
   sj('shipyard-welding-grinding-noise-hearing-loss-normal-exit-test', '조선소에서 용접·사상 일을 했는데 퇴직 때 청력검사는 정상이었다면, 소음성 난청 산재가 되나요?｜특수건강진단 기록과 협력업체 근무 경력', '2026-11-16'),
@@ -90,6 +92,14 @@ export const EXTERNAL_POSTS: ExternalPost[] = [
   bl('risk-assessment-fine-company-response', '위험성평가 과태료 사전통지서를 받았다면 — 회사가 먼저 확인할 것과 90일 안에 할 일', '2026-09-11', SAFETY),
   bl('harassment-anonymous-report-company-response', '직장 내 괴롭힘 익명 신고, 회사의 조사 의무와 초기 대응', '2026-09-09', HARASS),
 ];
+
+const slugOf = (href: string) => href.replace(/\/$/, '').split('/').pop();
+const manualSlugs = new Set(MANUAL_POSTS.map((e) => `${e.site}|${slugOf(e.href)}`));
+const AUTO_POSTS: ExternalPost[] = auto
+  .map((a) => (a.ch === 'sanjae' ? sj(a.slug, a.title, a.date, a.cats) : bl(a.slug, a.title, a.date, a.cats)))
+  .filter((e) => !manualSlugs.has(`${e.site}|${slugOf(e.href)}`));
+
+export const EXTERNAL_POSTS: ExternalPost[] = [...AUTO_POSTS, ...MANUAL_POSTS];
 
 // 낱말 점수로 잘 안 잡히는 글은 여기서 먼저 고정한다(인사이트 slug → 외부 글 주소 끝부분).
 const PINS: Record<string, string[]> = {

@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # 산재 사이트·개인 블로그 새 글을 「다른 채널 최근 글」에 반영하려고 매일 두 번 다시 빌드한다(10:40·18:40 KST).
+  schedule:
+    - cron: '40 1,9 * * *'
 
 permissions:
   contents: read
