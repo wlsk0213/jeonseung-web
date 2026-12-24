@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import CtaBand from '@/components/CtaBand';
 import { services, getService } from '@/lib/services';
+import { BRACKETS, SCALE } from '@/lib/advisory-fees';
 import { personBase, PERSON_TRAINING_CREDENTIALS } from '@/lib/person';
 
 export function generateStaticParams() {
@@ -205,6 +206,35 @@ export default async function ServicePage({
               <h2 className="serif">{svc.fee.title}</h2>
               <p>{svc.fee.lead}</p>
             </div>
+            {svc.fee.priceTable && (
+              <>
+                <div className="region-wrap">
+                  <table className="region-table fee-table price-table">
+                    <thead>
+                      <tr>
+                        <th>직원 수</th>
+                        <th>인사노무 자문</th>
+                        <th>자문 + 급여·4대보험 대행</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {BRACKETS.map(([, advisory, withPayroll], i) => (
+                        <tr key={SCALE[i]}>
+                          <td>
+                            <b>{SCALE[i]}</b>
+                          </td>
+                          <td>{advisory}</td>
+                          <td>{withPayroll}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="fee-note" style={{ marginBottom: 28 }}>
+                  부가세 별도 예상 금액입니다. 급여 형태, 일용직, 입·퇴사 빈도, 노동조합 여부에 따라 비용이 더해질 수 있고, 급여 계산만 맡기실 때는 업무 범위를 확인해 따로 견적을 드립니다.
+                </p>
+              </>
+            )}
             <div className="region-wrap">
               <table className="region-table fee-table">
                 <thead>

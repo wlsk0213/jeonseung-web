@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { BRACKETS, SCALE } from '@/lib/advisory-fees';
 
 // 기업 상담 도우미 — 단가 기준: 견적 업무 지침(2026.11.1. 시행) 4-2·4-4, 대표 확정 11-20
 // 금액은 모두 부가세 별도·상담 후 확정. HR컨설팅·위험성평가는 금액 비공개(대표 결정 11-20).
@@ -20,7 +21,6 @@ type Result = { label: string; headline: string; rows?: [string, string][]; para
 export const HANDOFF_KEY = 'jeonseung.consultation.v1';
 
 const INDUSTRY = ['제조업', '건설업', '도소매·유통업', 'IT·전문서비스업', '음식·숙박업', '운수·물류업', '보건·사회복지업', '교육업', '공공기관·비영리', '기타'];
-const SCALE = ['5명 미만', '5~9명', '10~19명', '20~29명', '30~49명', '50~99명', '100명 이상'];
 
 const TOPICS = {
   payroll: { title: '급여대행·노무자문', desc: '직원 수와 급여 조건에 따른 예상 월 비용', inquiry: '기업 자문 (인사노무·급여·HR)', link: '/services/payroll/' },
@@ -122,17 +122,6 @@ const GROUPS: Record<Topic, Q[][]> = {
   ],
 };
 
-// 견적 업무 지침 4-4 인사노무 보수정책표 (2026.11.1.부)
-const BRACKETS: [number, string, string, string][] = [
-  // [상한(미만), 자문(월), 자문+급여(월), 진단·규정정비(건당)]
-  [5, '월 10만 원', '월 15만 원', '70만 원'],
-  [10, '월 15만 원부터', '월 20만~25만 원', '150만 원'],
-  [20, '월 20만 원부터', '월 25만~30만 원', '200만 원'],
-  [30, '월 25만 원부터', '월 30만~40만 원', '250만 원'],
-  [50, '월 30만 원부터', '월 40만~60만 원', '300만 원'],
-  [100, '월 50만 원부터', '월 70만~100만 원', '500만 원부터(상담 후 확정)'],
-  [Infinity, '월 70만 원부터', '월 100만 원부터', '500만 원부터(상담 후 확정)'],
-];
 const bracketByCount = (n: number) => BRACKETS.find(([max]) => n < max)!;
 const bracketByScale = (s: string) => BRACKETS[Math.max(0, SCALE.indexOf(s))];
 

@@ -470,6 +470,7 @@ footer .nap b{color:var(--silver-300);font-weight:500}
 .fee-table td:first-child{white-space:nowrap;width:1%}
 .fee-note{font-size:14px;color:var(--silver-600);margin-top:12px}
 @media (max-width:640px){.fee-table td:first-child{white-space:normal;width:auto}}
+@media (max-width:640px){.price-table th,.price-table td{padding:12px 9px;font-size:13.5px}.price-table th{white-space:normal;vertical-align:bottom}.price-table td{white-space:nowrap}}
 
 .ext-head{font-size:18px;font-weight:700;color:var(--navy-800);text-align:center;margin:56px 0 20px;text-wrap:balance}
 /* careers */
